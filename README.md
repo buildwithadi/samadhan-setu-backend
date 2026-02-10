@@ -14,19 +14,19 @@ Built with NestJS, MongoDB, and DeepSeek AI, it features a strict Role-Based Acc
 
 The system follows a scalable 3-Tier Architecture enhanced with an AI Middleware layer for intelligence.
 
-![Figure 1: Client sends request via Load Balancer to NestJS, which orchestrates data flow between MongoDB Atlas and the AI Engine.](https://github.com/buildwithadi/samadhan-setu-backend/assets/3.png)
+![Figure 1: Client sends request via Load Balancer to NestJS, which orchestrates data flow between MongoDB Atlas and the AI Engine.](https://github.com/buildwithadi/samadhan-setu-backend/blob/main/assets/3.png)
 
 ## ⚙️ How It Works (The AI Flow)
 
 This sequence diagram illustrates the "Smart Routing" logic—what happens in the 2 seconds after a user clicks "Submit".
 
-![Figure 2: The complaint lifecycle from User Input -> AI Analysis -> Database Storage -> Confirmation.](https://github.com/buildwithadi/samadhan-setu-backend/assets/2.png)
+![Figure 2: The complaint lifecycle from User Input -> AI Analysis -> Database Storage -> Confirmation.](https://github.com/buildwithadi/samadhan-setu-backend/blob/main/assets/2.png)
 
 ## 🗄️ Database Schema
 
 We use MongoDB with strict Mongoose schemas to maintain data integrity between Users and Complaints.
 
-![Figure 3: Entity Relationship Diagram showing the link between Users and their Complaints.](https://github.com/buildwithadi/samadhan-setu-backend/assets/1.png)
+![Figure 3: Entity Relationship Diagram showing the link between Users and their Complaints.](https://github.com/buildwithadi/samadhan-setu-backend/blob/main/assets/1.png)
 
 ## 🔌 API Interface
 
