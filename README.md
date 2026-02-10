@@ -1,98 +1,151 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Samadhan Setu - Backend 🌉
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+AI-Powered Grievance Redressal Platform for Uttarakhand
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Bridging the gap between citizens and administration using DeepSeek AI.
 
-## Description
+## 📋 Project Overview
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Samadhan Setu is a robust backend system designed to automate the categorization and routing of citizen complaints. By leveraging Large Language Models (LLMs), it eliminates manual triage, ensuring that a complaint about a "broken street light" is instantly routed to the Panchayati Raj or Electricity Department without user intervention.
 
-## Project setup
+Built with NestJS, MongoDB, and DeepSeek AI, it features a strict Role-Based Access Control (RBAC) system for Citizens, Chief Ministers, and Department Heads.
 
-```bash
-$ npm install
-```
+## 🏗️ High-Level System Architecture
 
-## Compile and run the project
+The system follows a scalable 3-Tier Architecture enhanced with an AI Middleware layer for intelligence.
 
-```bash
-# development
-$ npm run start
+![Figure 1: Client sends request via Load Balancer to NestJS, which orchestrates data flow between MongoDB Atlas and the AI Engine.](https://github.com/buildwithadi/samadhan-setu-backend/assets/3.png)
 
-# watch mode
-$ npm run start:dev
+## ⚙️ How It Works (The AI Flow)
 
-# production mode
-$ npm run start:prod
-```
+This sequence diagram illustrates the "Smart Routing" logic—what happens in the 2 seconds after a user clicks "Submit".
 
-## Run tests
+![Figure 2: The complaint lifecycle from User Input -> AI Analysis -> Database Storage -> Confirmation.](https://github.com/buildwithadi/samadhan-setu-backend/assets/2.png)
 
-```bash
-# unit tests
-$ npm run test
+## 🗄️ Database Schema
 
-# e2e tests
-$ npm run test:e2e
+We use MongoDB with strict Mongoose schemas to maintain data integrity between Users and Complaints.
 
-# test coverage
-$ npm run test:cov
-```
+![Figure 3: Entity Relationship Diagram showing the link between Users and their Complaints.](https://github.com/buildwithadi/samadhan-setu-backend/assets/1.png)
 
-## Deployment
+## 🔌 API Interface
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+All protected routes require the HTTP Header: Authorization: Bearer <your_jwt_token>
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### A. Authentication Module
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+#### 1\. Register User
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+- Endpoint: POST /auth/register
+- Access: Public
+- Description: Creates a new user (Citizen or Official).
+- Body (Citizen):  
+  {  
+    "name": "Aditya",  
+    "email": "aditya@example.com",  
+    "password": "securepassword",  
+    "role": "CITIZEN",  
+    "district": "Dehradun"  
+  }
+- Body (Official - Dept Head):  
+  Note: department must match the exact string from AI categories.  
+  {  
+    "name": "Ramesh Gupta",  
+    "email": "head.pwd@uk.gov.in",  
+    "password": "secure123",  
+    "role": "HEAD_DEPT",  
+    "district": "Dehradun",  
+    "department": "Public Works Department (PWD)"  
+  }
 
-## Resources
+#### 2\. Login
 
-Check out a few resources that may come in handy when working with NestJS:
+- Endpoint: POST /auth/login
+- Access: Public
+- Body:  
+  { "email": "aditya@example.com", "password": "securepassword" }
+- Response: Returns access_token (JWT) and user details.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+#### 3\. Get User Profile
 
-## Support
+- Endpoint: GET /users/profile
+- Access: Protected (Any Role)
+- Description: Returns details of the currently logged-in user.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+#### 4\. Get Users by Role
 
-## Stay in touch
+- Endpoint: GET /users/role/:role
+- Access: Protected
+- Example: GET /users/role/HEAD_DEPT
+- Description: Returns a list of all users with the specified role.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### B. Complaints Module
 
-## License
+#### 1\. Submit Grievance
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Endpoint: POST /complaints
+- Access: Protected (Citizen)
+- Body:  
+  { "text": "Huge garbage pile near Clock Tower causing bad smell." }
+- Response: Returns the created complaint with ai_classification populated.
+
+#### 2\. Smart Dashboard (Get All)
+
+- Endpoint: GET /complaints
+- Access: Protected
+- Logic (RBAC):
+
+- Citizen: Returns only their complaints.
+- CM: Returns all complaints sorted by priority (Critical first).
+- Dept Head: Returns only complaints belonging to their Department (e.g., PWD).
+
+#### 3\. Filter by Department
+
+- Endpoint: GET /complaints/filter
+- Access: Protected
+- Query Parameters:
+
+- dept (Required): Name of the department (Regex supported).
+- sub (Optional): Name of the sub-department.
+
+- Example: /complaints/filter?dept=Water&sub=Drainage
+
+#### 4\. Resolve Complaint (Close Ticket)
+
+- Endpoint: PATCH /complaints/:id/status
+- Access: Protected (Officials)
+- Body:  
+  {  
+    "status": "RESOLVED",  
+    "remarks": "Sanitation crew cleared the area at 10 AM."  
+  }
+
+## 🚀 Getting Started
+
+### 1\. Installation
+
+npm install
+
+### 2\. Environment Variables
+
+Create a .env file in the root directory:
+
+MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/samadhan  
+JWT_SECRET=super_secret_key  
+DEEPSEEK_API_KEY=your_deepseek_key  
+PORT=3000
+
+### 3\. Run the Server
+
+\# Development  
+npm run start:dev
+
+\# Production  
+npm run build  
+node dist/main
+
+### 4\. API Documentation
+
+Visit the interactive Swagger UI:
+
+👉 http://localhost:3000/api
